@@ -35,6 +35,9 @@ class Inventory:
     def total(self) -> int:
         return sum(self._items.values())
 
+    def items(self):
+        return dict(self._items).items()
+
     def save(self, path: str | Path) -> None:
         Path(path).write_text(json.dumps(dict(self._items)), encoding="utf-8")
 
