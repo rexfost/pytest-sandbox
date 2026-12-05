@@ -15,6 +15,23 @@ pytest
 
 Or just `make test` / `make cov` if make is around.
 
+## GUI
+
+`gui/app.py` is a small tkinter window around the same modules: calc, text helpers, an inventory list, and a Checks tab that runs the same assertions without pytest.
+
+```
+python gui/app.py
+```
+
+Building the standalone exe on Windows:
+
+```
+pip install -e ".[build]"
+powershell -ExecutionPolicy Bypass -File gui/build.ps1
+```
+
+That drops `dist\sandbox-gui.exe` (onefile, roughly 12 MB). There is a copy attached to the `v0.1.0` tag.
+
 ## What is in here
 
 - `calc.py` - add/divide/mean, mostly an excuse to try `pytest.approx` and `pytest.raises`
